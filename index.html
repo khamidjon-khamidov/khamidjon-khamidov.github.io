@@ -4,63 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Goal Tree — Visual Goal Planner, Habits, To-Do &amp; Notes</title>
-  <meta name="description" content="Big goals. Small steps. Visual goal planner, habit tracker, daily to-do list and rich notes in one simple, calm Android app.">
+  <meta name="description" content="Big goals. Small steps. Visual goal planner, habit tracker, daily to-do list, and rich notes in one calm, connected Android app.">
   <meta name="theme-color" content="#2B5FD9">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/video-poster.webp" type="image/webp" fetchpriority="high">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Goal Tree — Big goals. Small steps.">
-  <meta property="og:description" content="Visual goal planner, habit tracker, daily to-do list and notes organizer in three simple spaces.">
+  <meta property="og:description" content="One calm workspace for your goals, daily habits, to-dos, and notes — connected as a visual tree.">
   <meta property="og:url" content="https://goaltree.app/">
-  <meta property="og:image" content="https://goaltree.app/assets/icon.png">
+  <meta property="og:image" content="https://goaltree.app/assets/video-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <style>
     :root {
       --bg: #FFFFFF;
       --bg-subtle: #F6F7FA;
       --surface: #FFFFFF;
-      --surface-2: #F2F4F8;
+      --surface-2: #F1F4F9;
       --ink: #111318;
-      --ink-muted: #555D6E;
-      --ink-soft: #7B8497;
+      --ink-muted: #505868;
+      --ink-soft: #737C8E;
       --line: rgba(17, 19, 24, 0.08);
       --line-strong: rgba(17, 19, 24, 0.14);
       --blue: #2B5FD9;
       --blue-hover: #214EC0;
       --blue-tint: #EDF2FF;
-      --blue-tint-border: rgba(43, 95, 217, 0.18);
-      --nav-bg: rgba(255, 255, 255, 0.82);
+      --blue-tint-border: rgba(43, 95, 217, 0.2);
+      --red-soft: #B42318;
+      --red-tint: #FEF3F2;
+      --green-soft: #067647;
+      --green-tint: #ECFDF3;
+      --nav-bg: rgba(255, 255, 255, 0.84);
       --phone-bezel: #16181F;
       --phone-ring: rgba(17, 19, 24, 0.12);
       --shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.04), 0 4px 12px rgba(17, 19, 24, 0.05);
+      --shadow-stage: 0 28px 70px rgba(17, 19, 24, 0.14), 0 8px 22px rgba(17, 19, 24, 0.07);
       --shadow-phone: 0 24px 60px rgba(17, 19, 24, 0.16), 0 6px 18px rgba(17, 19, 24, 0.08);
-      --shadow-phone-side: 0 16px 40px rgba(17, 19, 24, 0.12), 0 4px 12px rgba(17, 19, 24, 0.06);
-      --hero-glow: radial-gradient(60% 55% at 50% 45%, rgba(43, 95, 217, 0.12), transparent 72%);
+      --hero-glow: radial-gradient(64% 58% at 50% 42%, rgba(43, 95, 217, 0.13), transparent 74%);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       color-scheme: light;
     }
 
     html[data-theme="dark"] {
-      --bg: #0E1014;
-      --bg-subtle: #14171E;
-      --surface: #181C24;
-      --surface-2: #202531;
+      --bg: #0D0F14;
+      --bg-subtle: #13161E;
+      --surface: #171B24;
+      --surface-2: #1F2532;
       --ink: #F2F4F8;
-      --ink-muted: #A4AEC2;
-      --ink-soft: #7E889E;
+      --ink-muted: #A6B0C4;
+      --ink-soft: #818B9F;
       --line: rgba(255, 255, 255, 0.08);
       --line-strong: rgba(255, 255, 255, 0.15);
       --blue: #7EA2FF;
       --blue-hover: #97B5FF;
-      --blue-tint: rgba(126, 162, 255, 0.12);
-      --blue-tint-border: rgba(126, 162, 255, 0.25);
-      --nav-bg: rgba(14, 16, 20, 0.82);
-      --phone-bezel: #0B0D11;
+      --blue-tint: rgba(126, 162, 255, 0.13);
+      --blue-tint-border: rgba(126, 162, 255, 0.28);
+      --red-soft: #FDA29B;
+      --red-tint: rgba(240, 68, 56, 0.12);
+      --green-soft: #6CE9A6;
+      --green-tint: rgba(18, 183, 106, 0.12);
+      --nav-bg: rgba(13, 15, 20, 0.84);
+      --phone-bezel: #090B0F;
       --phone-ring: rgba(255, 255, 255, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.3);
+      --shadow-stage: 0 32px 80px rgba(0, 0, 0, 0.65), 0 10px 28px rgba(0, 0, 0, 0.45);
       --shadow-phone: 0 28px 70px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-phone-side: 0 18px 46px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.35);
-      --hero-glow: radial-gradient(60% 55% at 50% 45%, rgba(126, 162, 255, 0.14), transparent 72%);
+      --hero-glow: radial-gradient(64% 58% at 50% 42%, rgba(126, 162, 255, 0.16), transparent 74%);
       color-scheme: dark;
     }
 
@@ -79,12 +90,12 @@
       color: var(--ink);
       line-height: 1.55;
       overflow-x: clip;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 220ms ease, color 220ms ease;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    :where(a:any-link, button):focus-visible {
+    :where(a:any-link, button, summary):focus-visible {
       outline: 3px solid var(--blue);
       outline-offset: 3px;
     }
@@ -96,7 +107,7 @@
       padding: 0 24px;
     }
 
-    /* Navbar */
+    /* Sticky Navbar */
     .nav {
       position: sticky;
       top: 0;
@@ -108,7 +119,7 @@
     }
 
     .nav-inner {
-      height: 66px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,10 +136,10 @@
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
-      box-shadow: 0 2px 8px rgba(43, 95, 217, 0.2);
+      box-shadow: 0 2px 8px rgba(43, 95, 217, 0.22);
       display: block;
     }
 
@@ -139,6 +150,10 @@
       font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-muted);
+    }
+
+    .nav-links a {
+      transition: color 150ms ease;
     }
 
     .nav-links a:hover { color: var(--ink); }
@@ -160,46 +175,47 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
     }
 
-    .theme-btn:hover {
-      background-color: var(--surface-2);
-    }
-
+    .theme-btn:hover { background-color: var(--surface-2); }
     .theme-btn:active { transform: scale(0.95); }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       font-family: inherit;
       font-weight: 600;
       font-size: 15px;
       line-height: 1;
       border-radius: 13px;
-      padding: 13px 20px;
+      padding: 14px 22px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease, transform 150ms var(--ease-out);
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
 
     .btn-primary {
       background-color: var(--blue);
       color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(43, 95, 217, 0.28);
+      box-shadow: 0 8px 22px rgba(43, 95, 217, 0.28);
     }
 
     html[data-theme="dark"] .btn-primary {
       color: #0B1222;
-      box-shadow: 0 6px 22px rgba(126, 162, 255, 0.24);
+      box-shadow: 0 8px 24px rgba(126, 162, 255, 0.24);
     }
 
-    .btn-primary:hover { background-color: var(--blue-hover); }
+    .btn-primary:hover {
+      background-color: var(--blue-hover);
+      box-shadow: 0 10px 26px rgba(43, 95, 217, 0.34);
+    }
 
     .btn-secondary {
       background-color: var(--surface);
@@ -215,25 +231,37 @@
       border-radius: 11px;
     }
 
-    /* Hero */
+    /* Hero: Video-First Above the Fold */
     .hero {
-      padding: 64px 0 84px;
+      padding: 36px 0 76px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      align-items: center;
-      gap: 48px;
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -10% 0 0;
+      background: var(--hero-glow);
+      pointer-events: none;
+    }
+
+    .hero > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-top {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      text-align: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--blue-tint);
       border: 1px solid var(--blue-tint-border);
@@ -241,7 +269,7 @@
       font-size: 13px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .eyebrow-dot {
@@ -252,43 +280,51 @@
     }
 
     h1 {
-      margin: 0 0 18px;
-      font-size: clamp(40px, 5.2vw, 60px);
-      line-height: 1.05;
-      letter-spacing: -0.035em;
+      margin: 0 0 14px;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -0.038em;
       font-weight: 800;
+      text-wrap: balance;
     }
 
-    .accent { color: var(--blue); }
+    .accent {
+      color: var(--blue);
+      white-space: nowrap;
+    }
 
     .hero-lead {
-      margin: 0 0 28px;
-      font-size: clamp(16.5px, 1.7vw, 19px);
+      margin: 0 auto 22px;
+      max-width: 580px;
+      font-size: clamp(16px, 1.7vw, 19px);
       color: var(--ink-muted);
-      max-width: 490px;
-      line-height: 1.6;
+      line-height: 1.56;
+      text-wrap: pretty;
     }
 
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
-    .hero-meta {
+    .hero-proof {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 20px;
       font-size: 13.5px;
       color: var(--ink-soft);
     }
 
-    .hero-meta span {
+    .hero-proof span {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .check-dot {
@@ -303,110 +339,9 @@
       flex-shrink: 0;
     }
 
-    /* Hero phone triptych */
-    .hero-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 520px;
-      background: var(--hero-glow);
-    }
-
-    .phone {
-      border-radius: 34px;
-      padding: 8px;
-      background: var(--phone-bezel);
-      box-shadow: var(--shadow-phone);
-      border: 1px solid var(--phone-ring);
-      overflow: hidden;
-      flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
-
-    .phone img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 26px;
-      background: var(--bg);
-    }
-
-    .phone-main {
-      width: 248px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .phone-side {
-      width: 204px;
-      position: absolute;
-      z-index: 2;
-      box-shadow: var(--shadow-phone-side);
-      opacity: 0.94;
-    }
-
-    .phone-left {
-      left: 4px;
-      transform: translateY(22px) rotate(-5deg);
-    }
-
-    .phone-right {
-      right: 4px;
-      transform: translateY(28px) rotate(5deg);
-    }
-
-    .hero-stage:hover .phone-left { transform: translateY(16px) translateX(-6px) rotate(-6deg); }
-    .hero-stage:hover .phone-right { transform: translateY(22px) translateX(6px) rotate(6deg); }
-
-    /* Section shared */
-    section { padding: 80px 0; }
-    section[id] { scroll-margin-top: 66px; }
-
-    .section-alt {
-      background: var(--bg-subtle);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-head {
-      max-width: 620px;
-      margin-bottom: 44px;
-    }
-
-    .section-head.center {
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
-
-    .section-kicker {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 3.6vw, 40px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      font-weight: 800;
-    }
-
-    .section-sub {
-      margin: 0;
-      font-size: 16.5px;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-
-    /* Promo Video */
-    .video-shell {
-      max-width: 920px;
+    /* Hero Video Stage */
+    .video-stage {
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -418,7 +353,7 @@
       overflow: hidden;
       background-color: var(--surface);
       border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow-phone);
+      box-shadow: var(--shadow-stage);
     }
 
     .video-trigger {
@@ -442,24 +377,16 @@
 
     .video-trigger img {
       object-fit: cover;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      transition: transform 420ms var(--ease-out);
     }
 
     .video-trigger::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(17, 19, 24, 0.14), rgba(17, 19, 24, 0.04) 48%, transparent 72%);
+      background: radial-gradient(circle at 50% 50%, rgba(17, 19, 24, 0.14), rgba(17, 19, 24, 0.03) 48%, transparent 74%);
       pointer-events: none;
-      transition: background 0.2s ease;
-    }
-
-    .video-trigger:hover img {
-      transform: scale(1.02);
-    }
-
-    .video-trigger:hover::after {
-      background: radial-gradient(circle at 50% 50%, rgba(17, 19, 24, 0.22), rgba(17, 19, 24, 0.06) 52%, transparent 75%);
+      transition: opacity 200ms ease;
     }
 
     .video-play {
@@ -467,8 +394,8 @@
       top: 50%;
       left: 50%;
       z-index: 2;
-      width: 78px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       border-radius: 999px;
       background-color: #2B5FD9;
       color: #FFFFFF;
@@ -476,39 +403,26 @@
       align-items: center;
       justify-content: center;
       transform: translate(-50%, -50%);
-      box-shadow: 0 14px 34px rgba(43, 95, 217, 0.42), 0 0 0 8px rgba(255, 255, 255, 0.32);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 16px 38px rgba(43, 95, 217, 0.44), 0 0 0 9px rgba(255, 255, 255, 0.36);
+      transition: transform 200ms var(--ease-out), background-color 150ms ease, box-shadow 200ms ease;
     }
 
-    .video-play svg {
-      margin-left: 3px;
-    }
+    .video-play svg { margin-left: 3px; }
 
-    .video-trigger:hover .video-play {
-      background-color: #214EC0;
-      transform: translate(-50%, -50%) scale(1.07);
-      box-shadow: 0 18px 40px rgba(43, 95, 217, 0.48), 0 0 0 11px rgba(255, 255, 255, 0.38);
+    @media (hover: hover) and (pointer: fine) {
+      .video-trigger:hover img {
+        transform: scale(1.02);
+      }
+
+      .video-trigger:hover .video-play {
+        background-color: #214EC0;
+        transform: translate(-50%, -50%) scale(1.07);
+        box-shadow: 0 20px 44px rgba(43, 95, 217, 0.5), 0 0 0 12px rgba(255, 255, 255, 0.42);
+      }
     }
 
     .video-trigger:active .video-play {
-      transform: translate(-50%, -50%) scale(0.97);
-    }
-
-    .video-duration {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      z-index: 2;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background-color: rgba(17, 19, 24, 0.72);
-      color: #FFFFFF;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.01em;
+      transform: translate(-50%, -50%) scale(0.96);
     }
 
     .video-frame iframe {
@@ -520,14 +434,12 @@
       display: block;
     }
 
-    .video-meta {
-      margin-top: 16px;
+    .video-footnote {
+      margin-top: 14px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink-soft);
     }
 
@@ -535,22 +447,215 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-weight: 600;
-      color: var(--blue);
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
     }
 
     .video-yt-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      color: var(--blue);
+    }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    section[id] { scroll-margin-top: 64px; }
+
+    .section-alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.085em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Problem -> Solution & How It Works */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .contrast-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contrast-card.is-after {
+      border-color: var(--blue-tint-border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 100%);
+      box-shadow: 0 10px 30px rgba(43, 95, 217, 0.08), var(--shadow-sm);
+    }
+
+    html[data-theme="dark"] .contrast-card.is-after {
+      box-shadow: 0 12px 34px rgba(126, 162, 255, 0.08), var(--shadow-sm);
+    }
+
+    .contrast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .contrast-pill.before {
+      background: var(--red-tint);
+      color: var(--red-soft);
+    }
+
+    .contrast-pill.after {
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .contrast-card h3 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .contrast-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+
+    .contrast-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .contrast-card.is-after .contrast-list li {
+      color: var(--ink);
+    }
+
+    .mark-icon {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mark-icon.no {
+      background: var(--red-tint);
+      color: var(--red-soft);
+    }
+
+    .mark-icon.yes {
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--blue-tint);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.56;
     }
 
     /* Interactive Screens Showcase */
+    .showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      margin-bottom: 32px;
+    }
+
     .showcase-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 36px;
     }
 
     .tab-btn {
@@ -563,7 +668,7 @@
       font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms var(--ease-out);
     }
 
     .tab-btn:hover {
@@ -571,22 +676,53 @@
       background-color: var(--surface-2);
     }
 
+    .tab-btn:active { transform: scale(0.97); }
+
     .tab-btn[aria-selected="true"] {
       background-color: var(--blue);
       border-color: var(--blue);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(43, 95, 217, 0.25);
+      box-shadow: 0 4px 14px rgba(43, 95, 217, 0.26);
     }
 
     html[data-theme="dark"] .tab-btn[aria-selected="true"] {
       color: #0B1222;
     }
 
+    .paper-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .paper-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 0;
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .paper-btn[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(17, 19, 24, 0.12);
+    }
+
     .showcase-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 28px;
-      padding: 40px;
+      padding: 42px;
       box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -594,11 +730,20 @@
       gap: 48px;
     }
 
+    .showcase-copy {
+      transition: opacity 160ms ease, filter 160ms ease;
+    }
+
+    .showcase-copy.is-swapping {
+      opacity: 0.45;
+      filter: blur(2px);
+    }
+
     .showcase-copy h3 {
       margin: 0 0 12px;
-      font-size: clamp(24px, 2.8vw, 30px);
+      font-size: clamp(24px, 2.8vw, 31px);
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .showcase-copy p {
@@ -606,6 +751,7 @@
       font-size: 16px;
       color: var(--ink-muted);
       max-width: 480px;
+      line-height: 1.6;
     }
 
     .bullet-list {
@@ -642,9 +788,26 @@
       justify-content: center;
     }
 
-    .showcase-phone {
-      width: 256px;
+    .phone {
+      border-radius: 34px;
+      padding: 8px;
+      background: var(--phone-bezel);
+      box-shadow: var(--shadow-phone);
+      border: 1px solid var(--phone-ring);
+      overflow: hidden;
+      flex-shrink: 0;
     }
+
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      background: var(--bg);
+      transition: opacity 160ms ease;
+    }
+
+    .showcase-phone { width: 256px; }
 
     /* Feature Bento Grid */
     .features-grid {
@@ -659,12 +822,14 @@
       border-radius: 22px;
       padding: 26px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 200ms var(--ease-out), border-color 180ms ease;
     }
 
-    .feature-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--blue-tint-border);
+    @media (hover: hover) and (pointer: fine) {
+      .feature-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--blue-tint-border);
+      }
     }
 
     .feature-icon {
@@ -693,12 +858,137 @@
       line-height: 1.58;
     }
 
-    /* Free & Premium Banner */
+    /* Fair Free vs Premium */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.is-featured {
+      border-color: var(--blue-tint-border);
+      box-shadow: 0 12px 32px rgba(43, 95, 217, 0.09), var(--shadow-sm);
+    }
+
+    .plan-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .plan-card.is-featured .plan-tag {
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .plan-card h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+    }
+
+    .plan-desc {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 160ms ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--blue-tint-border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-chevron {
+      color: var(--ink-soft);
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-out), color 150ms ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--blue);
+    }
+
+    .faq-body {
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    /* Final CTA Panel */
     .cta-panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 28px;
-      padding: 48px 40px;
+      padding: 52px 40px;
       text-align: center;
       box-shadow: var(--shadow-sm);
       position: relative;
@@ -727,10 +1017,16 @@
     .cta-panel h2 { margin-bottom: 12px; }
 
     .cta-panel p {
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
       max-width: 520px;
       color: var(--ink-muted);
       font-size: 16.5px;
+    }
+
+    .cta-note {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
     }
 
     /* Footer */
@@ -755,29 +1051,23 @@
       gap: 20px;
     }
 
+    .footer-links a {
+      transition: color 150ms ease;
+    }
+
     .footer-links a:hover { color: var(--ink); }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid {
+      .contrast-grid,
+      .steps-grid,
+      .plans-grid {
         grid-template-columns: 1fr;
-        text-align: center;
-        gap: 36px;
       }
-
-      .hero-lead { margin-left: auto; margin-right: auto; }
-      .hero-ctas { justify-content: center; }
-      .hero-meta { justify-content: center; }
-
-      .hero-stage { min-height: 440px; }
-      .phone-main { width: 224px; }
-      .phone-side { width: 184px; }
-      .phone-left { left: calc(50% - 245px); }
-      .phone-right { right: calc(50% - 245px); }
 
       .showcase-card {
         grid-template-columns: 1fr;
-        padding: 28px 24px;
+        padding: 30px 24px;
         gap: 32px;
       }
 
@@ -788,37 +1078,42 @@
     @media (max-width: 640px) {
       .container { padding: 0 18px; }
       .nav-links { display: none; }
-      .hero { padding: 36px 0 52px; }
-      section { padding: 56px 0; }
-
-      .hero-stage { min-height: 360px; overflow: hidden; }
-      .phone-main { width: 184px; border-radius: 26px; padding: 6px; }
-      .phone-main img { border-radius: 20px; }
-      .phone-side { width: 132px; border-radius: 22px; padding: 5px; }
-      .phone-side img { border-radius: 17px; }
-      .phone-left { left: calc(50% - 154px); }
-      .phone-right { right: calc(50% - 154px); }
-
-      .features-grid { grid-template-columns: 1fr; }
-      .cta-panel { padding: 36px 22px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .hero { padding: 32px 0 56px; }
+      section { padding: 60px 0; }
+      .hero-top { margin-bottom: 26px; }
 
       .video-frame { border-radius: 18px; }
       .video-play {
-        width: 50px;
-        height: 50px;
+        width: 52px;
+        height: 52px;
         box-shadow: 0 10px 24px rgba(43, 95, 217, 0.38), 0 0 0 6px rgba(255, 255, 255, 0.34);
       }
       .video-play svg { width: 19px; height: 19px; margin-left: 2px; }
-      .video-duration { right: 10px; bottom: 10px; font-size: 11.5px; padding: 3px 8px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+      .contrast-card,
+      .plan-card { padding: 24px 20px; }
+      .faq-item summary { padding: 18px 20px; font-size: 15.5px; }
+      .faq-body { padding: 0 20px 18px; }
+      .cta-panel { padding: 38px 22px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .phone,
       .feature-card,
       .video-trigger img,
-      .video-play { transition: none; }
+      .video-play,
+      .faq-chevron,
+      .btn,
+      .tab-btn,
+      .theme-btn {
+        transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+      }
+      .video-trigger:hover img,
+      .feature-card:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -826,21 +1121,22 @@
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#">
-        <img src="assets/icon.png" alt="Goal Tree icon" width="34" height="34">
+        <img src="assets/icon.png" alt="Goal Tree icon" width="32" height="32">
         <span>Goal Tree</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#video">Video</a>
-        <a href="#spaces">Spaces</a>
+        <a href="#why">Why Goal Tree</a>
+        <a href="#spaces">Screens</a>
         <a href="#features">Features</a>
-        <a href="#download">Download</a>
+        <a href="#pricing">Free &amp; Premium</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light and dark theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.hamidovhamidjon.goal_tracker" target="_blank" rel="noopener">
           Get on Play
@@ -850,16 +1146,16 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
+    <section class="hero" id="video">
+      <div class="container">
+        <div class="hero-top">
           <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            Less complexity. More clarity.
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Goals · Habits · To Do · Notes
           </div>
-          <h1>Big goals.<br><span class="accent">Small steps.</span></h1>
+          <h1>Big goals. <span class="accent">Small steps.</span></h1>
           <p class="hero-lead">
-            Goal Tree brings your goals, daily habits, to-do lists, and rich notes into three calm, connected spaces — without cluttered dashboards.
+            One calm Android workspace that connects your long-term goals, daily habits, to-dos, and notes in a visual tree — so you always know what matters next.
           </p>
 
           <div class="hero-ctas">
@@ -867,80 +1163,52 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.793 2.793-11.29 6.453 8.497-9.246zm3.896-2.226l2.44 1.394c.88.503.88 1.773 0 2.276l-2.44 1.394-3.04-3.032 3.04-2.032zM6.353 1.7l11.29 6.453-2.793 2.793L6.353 1.7z"/></svg>
               Get it on Google Play
             </a>
-            <a class="btn btn-secondary" href="#video">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-              Watch video
-            </a>
+            <a class="btn btn-secondary" href="#spaces">Explore screens</a>
           </div>
 
-          <div class="hero-meta">
+          <div class="hero-proof">
             <span>
-              <span class="check-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              Free to use
+              <span class="check-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              Free to start
             </span>
             <span>
-              <span class="check-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="check-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              No account required
+            </span>
+            <span>
+              <span class="check-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               Works offline
             </span>
             <span>
-              <span class="check-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="check-dot" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               5 home widgets
             </span>
-            <span>
-              <span class="check-dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              Light &amp; dark paper
-            </span>
           </div>
         </div>
 
-        <div class="hero-stage" aria-label="Goal Tree app screenshots">
-          <div class="phone phone-side phone-left">
-            <img data-shot="todo" src="assets/todo.png" alt="Goal Tree To Do screen">
-          </div>
-          <div class="phone phone-main">
-            <img data-shot="goal_map" src="assets/goal_map.png" alt="Goal Tree visual goal map screen">
-          </div>
-          <div class="phone phone-side phone-right">
-            <img data-shot="notes" src="assets/notes.png" alt="Goal Tree Notes screen">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="video" class="section-alt">
-      <div class="container">
-        <div class="section-head center">
-          <div class="section-kicker">Product Video</div>
-          <h2>See Goal Tree in 26 seconds</h2>
-          <p class="section-sub">A quick look at how your goals, daily habits, to-dos, and notes stay connected in one calm workspace.</p>
-        </div>
-
-        <div class="video-shell">
+        <div class="video-stage">
           <div class="video-frame" id="promoVideo" data-video-id="uh1Zj2u9wP0">
             <button
               class="video-trigger"
               type="button"
-              aria-label="Play Goal Tree promo video (26 seconds)"
+              aria-label="Play Goal Tree video"
             >
               <picture>
                 <source type="image/webp" srcset="assets/video-poster.webp">
                 <img
                   src="assets/video-poster.jpg"
-                  alt="Goal Tree promo video preview: Clarity, not clutter — Goals, Habits, To Do, Notes"
+                  alt="Goal Tree video preview: Clarity, not clutter — Goals, Habits, To Do, Notes"
                   width="1280"
                   height="720"
-                  loading="lazy"
+                  fetchpriority="high"
                 >
               </picture>
               <span class="video-play" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               </span>
-              <span class="video-duration" aria-hidden="true">0:26</span>
             </button>
           </div>
-          <div class="video-meta">
-            <span>Official overview · 0:26</span>
-            <span aria-hidden="true">·</span>
+          <div class="video-footnote">
             <a class="video-yt-link" href="https://www.youtube.com/watch?v=uh1Zj2u9wP0" target="_blank" rel="noopener">
               Watch on YouTube
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -950,30 +1218,105 @@
       </div>
     </section>
 
+    <section id="why" class="section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Why Goal Tree</div>
+          <h2>Clarity, not another bloated dashboard</h2>
+          <p class="section-sub">Most productivity tools scatter your life across separate apps or bury you in setup. Goal Tree keeps your vision and today's actions in one simple flow.</p>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="contrast-card">
+            <span class="contrast-pill before">The usual clutter</span>
+            <h3>Disconnected apps, forgotten goals</h3>
+            <ul class="contrast-list">
+              <li>
+                <span class="mark-icon no" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <span>Goals sit in a forgotten doc while daily tasks live in another app</span>
+              </li>
+              <li>
+                <span class="mark-icon no" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <span>Complex dashboards and streak guilt make you avoid opening the planner</span>
+              </li>
+              <li>
+                <span class="mark-icon no" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <span>Notes and plans get lost when you actually need them to take action</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contrast-card is-after">
+            <span class="contrast-pill after">With Goal Tree</span>
+            <h3>Every daily step linked to what matters</h3>
+            <ul class="contrast-list">
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>See any goal as a visual tree of sub-goals, habits, and tasks</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>One calm To Do checklist combines today's tasks and recurring habits</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Rich-text notes stay pinned or attached right inside the goal or task</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Map the big goal</h3>
+            <p>Start blank or pick a built-in template, then branch your goal into clear sub-goals, habits, and small steps.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Focus on today</h3>
+            <p>Your daily habits and next tasks show up in one clean To Do list — with reminders, alarms, and home-screen widgets.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Keep momentum calm</h3>
+            <p>Tick off steps as you go, capture notes alongside your plan, and build consistency at your own pace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="spaces">
       <div class="container">
         <div class="section-head center">
-          <div class="section-kicker">Three Simple Spaces</div>
-          <h2>Everything connected, nothing in your way</h2>
-          <p class="section-sub">Switch between your long-term vision, today's checklist, and your notes — and try the dark theme toggle in the top right to preview night paper.</p>
+          <div class="section-kicker">Inside the App</div>
+          <h2>Three simple spaces, working as one</h2>
+          <p class="section-sub">Explore how Goals, To Do, and Notes fit together — and preview light or dark paper below.</p>
         </div>
 
-        <div class="showcase-tabs" role="tablist" aria-label="App spaces">
-          <button class="tab-btn" role="tab" type="button" aria-selected="true" data-tab="map">Goal Map</button>
-          <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="todo">Daily To Do</button>
-          <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="goals">Goals Outline</button>
-          <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="notes">Rich Notes</button>
+        <div class="showcase-controls">
+          <div class="showcase-tabs" role="tablist" aria-label="App screens">
+            <button class="tab-btn" role="tab" type="button" aria-selected="true" data-tab="map">Goal Map</button>
+            <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="todo">Daily To Do</button>
+            <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="goals">Goals Outline</button>
+            <button class="tab-btn" role="tab" type="button" aria-selected="false" data-tab="notes">Rich Notes</button>
+          </div>
+
+          <div class="paper-switch" role="group" aria-label="Preview theme">
+            <button class="paper-btn" type="button" data-theme-pick="light" aria-pressed="true">Light</button>
+            <button class="paper-btn" type="button" data-theme-pick="dark" aria-pressed="false">Dark</button>
+          </div>
         </div>
 
         <div class="showcase-card">
           <div class="showcase-copy" id="showcaseCopy">
             <h3 id="scTitle">See the big picture as a tree</h3>
-            <p id="scDesc">Break ambitious goals into sub-goals, tasks, and habits, then pinch and zoom through how every piece connects.</p>
+            <p id="scDesc">Break ambitious goals into smaller goals, tasks, and habits — then pinch and zoom through how everything connects.</p>
             <ul class="bullet-list" id="scBullets"></ul>
           </div>
           <div class="showcase-phone-wrap">
             <div class="phone showcase-phone">
-              <img id="scImg" data-shot="goal_map" src="assets/goal_map.png" alt="Goal Tree screen preview">
+              <img id="scImg" data-shot="goal_map" src="assets/goal_map.png" alt="Goal Tree visual goal map screen" width="627" height="1400" loading="lazy">
             </div>
           </div>
         </div>
@@ -983,59 +1326,176 @@
     <section id="features" class="section-alt">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Designed for Daily Use</div>
+          <div class="section-kicker">Designed for Real Days</div>
           <h2>Simple on the surface. Ready when you need more.</h2>
-          <p class="section-sub">Every detail is tuned for speed, clarity, and staying consistent at your own pace.</p>
+          <p class="section-sub">Thoughtful details that help you stay consistent without getting in your way.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><path d="M12 8v4m0 0-5 4m5-4 5 4"/></svg>
             </div>
             <h3>Visual Goal Tree</h3>
-            <p>Nest sub-goals to any depth, switch between the interactive zoomable map and a foldable outline, and link daily actions straight to your goals.</p>
+            <p>Nest sub-goals to any depth, switch between the zoomable map and a foldable outline, or start quickly with built-in templates.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1.5"/><path d="m4.8 8 1.1 1.1 2.2-2.2"/><path d="M13 6h8M13 10h6"/><rect x="3" y="14" width="6" height="6" rx="1.5"/><path d="M13 15h8M13 19h5"/></svg>
             </div>
             <h3>To-Dos &amp; Habits Together</h3>
-            <p>Keep one-time tasks and recurring habits in one clean daily checklist. Repeat on selected weekdays, set daily counts, and drag to reorder.</p>
+            <p>Keep one-time tasks and recurring habits in one daily list. Choose weekdays, set daily counts, drag to reorder, and organize into custom tabs.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
             </div>
-            <h3>Linked Rich-Text Notes</h3>
-            <p>Capture ideas, plans, and reflections with headings, lists, colors, pinning, search, and voice input — standalone or linked to a goal or task.</p>
+            <h3>Connected Rich-Text Notes</h3>
+            <p>Format headings, lists, and highlights as you type. Color-code, pin, search, dictate by voice, and link notes directly to any goal or task.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </div>
-            <h3>Reminders &amp; Alarms</h3>
-            <p>Add multiple reminder times per item and choose between quiet notifications or full-screen alarms with snooze when something really can't slip.</p>
+            <h3>Notifications &amp; Full Alarms</h3>
+            <p>Set multiple reminder times on any item and choose between quiet notifications or full-screen alarms with snooze when something can't slip.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
             </div>
-            <h3>5 Home Screen Widgets</h3>
-            <p>See today's tasks, habits, goal trees, and pinned notes right on your Android home screen — complete with one-tap ticks and quick-add shortcuts.</p>
+            <h3>5 Android Home Widgets</h3>
+            <p>Tick off today's to-dos and habits, fold through goal outlines, browse pinned notes, and quick-add items right from your home screen.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon">
+            <div class="feature-icon" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <h3>Private &amp; Offline-First</h3>
-            <p>No forced account, instant local storage, full JSON backup and restore, custom lists and icons, dark mode, and support for 18+ languages.</p>
+            <h3>Private, Offline &amp; Yours</h3>
+            <p>Start immediately with no account required. Fast local storage, full backup and restore, custom icons, dark paper, and 18+ languages.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Simple &amp; Honest</div>
+          <h2>Every feature works in Free</h2>
+          <p class="section-sub">Try the full Goal Tree experience without paywalls blocking core features. Upgrade to Premium only when you want unlimited space and zero ads.</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <span class="plan-tag">Free</span>
+            <h3>Start right away</h3>
+            <p class="plan-desc">Everything you need to plan your goals, build daily habits, and organize notes.</p>
+            <ul class="plan-list">
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Full visual Goal Map, To Do, Habits &amp; Rich Notes</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>All 5 Android home-screen widgets &amp; full-screen alarms</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Unlimited habits, notes, sub-steps &amp; templates</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Up to 5 open main goals &amp; 20 open to-dos at once</span>
+              </li>
+            </ul>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.hamidovhamidjon.goal_tracker" target="_blank" rel="noopener">
+              Download Free
+            </a>
+          </div>
+
+          <div class="plan-card is-featured">
+            <span class="plan-tag">Premium</span>
+            <h3>No limits, no ads</h3>
+            <p class="plan-desc">For people running many projects at once who want a completely uninterrupted workspace.</p>
+            <ul class="plan-list">
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Everything included in Free</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Unlimited open main goals &amp; unlimited to-dos</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Completely ad-free experience</span>
+              </li>
+              <li>
+                <span class="mark-icon yes" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Supports ongoing independent development</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hamidovhamidjon.goal_tracker" target="_blank" rel="noopener">
+              Get Goal Tree on Play
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-kicker">Questions</div>
+          <h2>Quick answers before you download</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Do I need to create an account to use Goal Tree?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              No. Goal Tree opens straight into your workspace with zero sign-up wall. Your goals, habits, to-dos, and notes are stored locally on your device so everything stays fast and private.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Does Goal Tree work offline?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              Yes — Goal Tree is offline-first. You can create goals, tick habits, edit rich notes, and trigger reminders and alarms without an internet connection.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How can I back up or move my data to a new phone?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              Goal Tree supports both full local JSON export/import and cloud backup so you can restore your entire goal tree, habits, and notes whenever you switch devices.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are home-screen widgets and dark mode included for free?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              Yes. All five Android home-screen widgets (To Do list, Habits, Goals outline, Notes board, and Quick Add) plus light and dark themes are included in the free app.
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1043,13 +1503,14 @@
     <section id="download">
       <div class="container">
         <div class="cta-panel">
-          <img class="cta-icon" src="assets/icon.png" alt="Goal Tree icon" width="64" height="64">
-          <h2>Start your first goal tree today</h2>
-          <p>The free app includes every feature — goals, habits, to-dos, notes, and all five widgets. Upgrade to Premium anytime to remove ads and limits.</p>
+          <img class="cta-icon" src="assets/icon.png" alt="Goal Tree icon" width="64" height="64" loading="lazy">
+          <h2>Give your goals a calmer home</h2>
+          <p>Turn big plans into clear daily steps — with goals, habits, to-dos, and notes connected in one lightweight Android app.</p>
           <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.hamidovhamidjon.goal_tracker" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.793 2.793-11.29 6.453 8.497-9.246zm3.896-2.226l2.44 1.394c.88.503.88 1.773 0 2.276l-2.44 1.394-3.04-3.032 3.04-2.032zM6.353 1.7l11.29 6.453-2.793 2.793L6.353 1.7z"/></svg>
             Download on Google Play
           </a>
+          <div class="cta-note">Free on Android · No account required · Works offline</div>
         </div>
       </div>
     </section>
@@ -1068,7 +1529,7 @@
   </footer>
 
   <script>
-    const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
     const SPACES = {
       map: {
@@ -1128,10 +1589,17 @@
       });
     }
 
+    function syncPaperButtons(theme) {
+      document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.themePick === theme ? 'true' : 'false');
+      });
+    }
+
     function setTheme(theme) {
       html.setAttribute('data-theme', theme);
       sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
       moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
+      syncPaperButtons(theme);
       updateShots();
     }
 
@@ -1145,32 +1613,56 @@
       setTheme(next);
     });
 
+    document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.themePick;
+        localStorage.setItem('gt_theme', next);
+        setTheme(next);
+      });
+    });
+
+    const showcaseCopy = document.getElementById('showcaseCopy');
     const scTitle = document.getElementById('scTitle');
     const scDesc = document.getElementById('scDesc');
     const scBullets = document.getElementById('scBullets');
     const scImg = document.getElementById('scImg');
+    let swapTimer = null;
 
-    function selectTab(key) {
+    function applyTab(key) {
       const data = SPACES[key];
       if (!data) return;
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.setAttribute('aria-selected', btn.dataset.tab === key ? 'true' : 'false');
-      });
       scTitle.textContent = data.title;
       scDesc.textContent = data.desc;
       scBullets.innerHTML = data.bullets
-        .map((b) => '<li><span class="bullet-icon">' + CHECK_SVG + '</span><span>' + b + '</span></li>')
+        .map((b) => '<li><span class="bullet-icon" aria-hidden="true">' + CHECK_SVG + '</span><span>' + b + '</span></li>')
         .join('');
       scImg.setAttribute('data-shot', data.shot);
-      scImg.alt = data.title;
+      scImg.alt = 'Goal Tree — ' + data.title;
       updateShots();
     }
 
+    function selectTab(key, animate) {
+      if (!SPACES[key]) return;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === key ? 'true' : 'false');
+      });
+      if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyTab(key);
+        return;
+      }
+      clearTimeout(swapTimer);
+      showcaseCopy.classList.add('is-swapping');
+      swapTimer = setTimeout(() => {
+        applyTab(key);
+        showcaseCopy.classList.remove('is-swapping');
+      }, 110);
+    }
+
     document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => selectTab(btn.dataset.tab));
+      btn.addEventListener('click', () => selectTab(btn.dataset.tab, true));
     });
 
-    selectTab('map');
+    selectTab('map', false);
 
     const promoVideo = document.getElementById('promoVideo');
     if (promoVideo) {
